@@ -21,7 +21,6 @@ The core idea: every repo keeps three **durable files** (SPEC.md, PLAN.md, STATU
 | `delegate-codex` | Hand a scoped task to the Codex CLI in its sandbox and verify the result |
 | `delegate-claude` | Hand a scoped task to the Claude Code CLI and verify the result |
 | `editable-pptx-workflow` | Build an editable 16:9 PPTX: placeholder deck with marked frames, then generated images integrated by frame ID |
-| `llm-wiki` | Build a local, LLM-summarized wiki over a folder of mixed documents: Markdown conversion, tagged summaries from a local model, a deterministic index, zero-write queries |
 | `research-proposal` | Turn a materials-chemistry research goal into a literature-grounded NSDB proposal (Need, Solution, Differentiation, Benefit), with PubChem-verified chemicals, a procedure and a safety section |
 
 ## Adapting it
