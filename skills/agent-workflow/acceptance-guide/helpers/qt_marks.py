@@ -1,7 +1,7 @@
 """Acceptance-guide marks for Qt screenshots (PyQt6): red numbered boxes for what to click, green boxes for the
 expected result. Grab real widgets on an offscreen platform; paint open menus and popups onto the window grab.
 
-    import sys; sys.path.insert(0, "<skills-repo>/skills/acceptance-guide/helpers")
+    import sys; sys.path.insert(0, "<skills-repo>/skills/agent-workflow/acceptance-guide/helpers")
     from qt_marks import GREEN, compose, in_base, mark, settle, whole
 
     menu.popup(table.viewport().mapToGlobal(row_rect.center())); settle(app)

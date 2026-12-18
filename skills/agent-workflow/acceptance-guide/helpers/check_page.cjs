@@ -1,7 +1,7 @@
 // Check a finished guide page before publishing: at phone and desktop width, no sideways overflow, every image
 // loads, no script error, no {{placeholder}} left. Exit 0 only when all pass.
 //
-//   node <skills-repo>/skills/acceptance-guide/helpers/check_page.cjs docs/agents/evidence/M3/guide/index.html
+//   node <skills-repo>/skills/agent-workflow/acceptance-guide/helpers/check_page.cjs docs/agents/evidence/M3/guide/index.html
 
 const path = require('path');
 const { pathToFileURL } = require('url');

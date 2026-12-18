@@ -1,7 +1,7 @@
 // Screenshot a Playwright page with the acceptance-guide marks: red numbered boxes for what to click, green boxes
 // for the expected result. CommonJS, so `require('playwright')` resolves from a global or ~/.node_modules install.
 //
-//   const { shot } = require('<skills-repo>/skills/acceptance-guide/helpers/web_marks.cjs');
+//   const { shot } = require('<skills-repo>/skills/agent-workflow/acceptance-guide/helpers/web_marks.cjs');
 //   await shot(page, 'guide/item1-1-save.png', [
 //     { selector: '#save', label: '1' },               // red box, number 1 at its left
 //     { selector: '.toast', pass: true },              // green box, no number

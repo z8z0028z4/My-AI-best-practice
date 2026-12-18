@@ -1,13 +1,35 @@
-# Setup
+# Agent workflow
 
-## Install the agreement and skills
+A working agreement and the skills that go with it, for running software projects with coding agents (Claude Code, Codex and others) across many sessions.
+
+The core idea: every repo keeps three **durable files** (SPEC.md, PLAN.md, STATUS.md). Any new session reads them and continues where the last one stopped, without the old conversation. Work is delivered as **features** (one PR each, verified and merged by agents) and **milestones** (3–4 features the owner accepts by following an illustrated guide).
+
+| Path | What it is |
+|---|---|
+| `AGENTS.md` | The working agreement every agent loads: communication, decisions, verification, delegation, when to ask the owner, Git and delivery |
+| `DURABLE_FILES.md` | Format of SPEC.md, PLAN.md and STATUS.md, the cold-read check, records, GitHub coordination, CI cost rules |
+| `repo-kickoff/` | From an idea to a running loop: goals, repo map (roadmap of milestones and features), durable files, board, roadmap issues, first feature |
+| `github-repo-setup/` | Prepare a repo for GitHub coordination: labels, milestones, issue and PR templates, a private auto-maintained Project board, CI template |
+| `acceptance-guide/` | Illustrated acceptance guide for a milestone PR: scripted, annotated screenshots in one fixed format |
+| `delegate-codex/` | Hand a scoped task to the Codex CLI in its sandbox and verify the result |
+| `delegate-claude/` | Hand a scoped task to the Claude Code CLI and verify the result |
+
+The skills refer to `AGENTS.md` and `DURABLE_FILES.md` by section, so install them together.
+
+## Install
 
 1. Clone this repo somewhere stable, for example `~/skills-repo`.
 2. Load `AGENTS.md` in every agent:
-   - Claude Code: add `@~/skills-repo/AGENTS.md` to `~/.claude/CLAUDE.md`.
-   - Codex: link it as `~/.codex/AGENTS.md` (`ln -s ~/skills-repo/AGENTS.md ~/.codex/AGENTS.md`).
-3. Link the skills you want into each agent's skills directory, for example `ln -s ~/skills-repo/skills/repo-kickoff ~/.claude/skills/` and the same under `~/.codex/skills/`. Do not give an agent the skill that delegates to itself (`delegate-claude` is for Codex, `delegate-codex` for Claude Code).
+   - Claude Code: add `@~/skills-repo/skills/agent-workflow/AGENTS.md` to `~/.claude/CLAUDE.md`.
+   - Codex: link it as `~/.codex/AGENTS.md` (`ln -s ~/skills-repo/skills/agent-workflow/AGENTS.md ~/.codex/AGENTS.md`).
+3. Link the skills into each agent's skills directory, for example `ln -s ~/skills-repo/skills/agent-workflow/repo-kickoff ~/.claude/skills/` and the same under `~/.codex/skills/`. Do not give an agent the skill that delegates to itself (`delegate-claude` is for Codex, `delegate-codex` for Claude Code).
 4. Set the owner's language in `AGENTS.md` §1.1.
+
+## Adapting it
+
+- The agreement calls the person the agents work for "the owner".
+- Repo-specific facts (a bot identity, deploy rules, tooling) go in each repo's SPEC Constraints, not in `AGENTS.md`.
+- Version numbers and dates in the skills record what was measured; re-check them on your own setup.
 
 ## Delegation: principles and pitfalls
 
