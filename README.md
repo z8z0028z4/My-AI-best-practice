@@ -1,4 +1,4 @@
-# Skills
+# My-AI-best-practice
 
 A working agreement and a set of agent skills for running software projects with coding agents (Claude Code, Codex and others) across many sessions.
 
