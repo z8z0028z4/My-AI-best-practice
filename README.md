@@ -8,7 +8,7 @@ The core idea: every repo keeps three **durable files** (SPEC.md, PLAN.md, STATU
 |---|---|
 | `AGENTS.md` | The working agreement every agent loads: communication, decisions, verification, delegation, when to ask the owner, Git and delivery |
 | `DURABLE_FILES.md` | Format of SPEC.md, PLAN.md and STATUS.md, the cold-read check, records, GitHub coordination, CI cost rules |
-| `SETUP.md` | How to install the agreement and skills |
+| `SETUP.md` | How to install the agreement and skills; delegation principles and pitfalls |
 | `skills/` | Skills that go with the agreement (below) |
 
 ## Skills
