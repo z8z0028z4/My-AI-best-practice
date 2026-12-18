@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<!--
+  Acceptance guide template (acceptance-guide skill). Copy to docs/agents/evidence/<milestone>/guide/index.html.
+  Fill every {{…}}, repeat the ITEM block once per checklist item (3–4) and add its nav link, delete these comments.
+  Screenshots are optional per step (SKILL.md Step 2): drop a <figure> where the text is enough; keep the steps detailed.
+  Per item N, keep together: section id item-N, nav href #item-N and data-i N, checkbox data-i N, circled number.
+  The version line names the tested code commit, not the guide's own commit.
+  Keep the <style> and <script> as they are: every repo's guide looks and works the same.
+  Text is in English; translate the fixed labels into the owner's language once (AGENTS.md §1.1). Class names:
+    b.k      a button, tab, menu entry or file name exactly as the app shows it
+    span.m   a red step marker; its number matches the red number drawn on the screenshot
+    img.small  a dialog or popup narrower than the page (shown at its own width)
+    .tag-mock  under a screenshot that stands in for something different on the owner's side: <span class="tag-mock">Illustration</span>
+    CLI steps: <pre><code>command and expected output</code></pre> instead of a figure
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Repo}} {{M}} acceptance guide</title>
+<meta name="claude:search" content="An illustrated acceptance guide for a software milestone: numbered items, each with real screenshots marked with red numbered boxes for what to click and green boxes for the expected result, a report section, and collapsed agent decisions and test results. It works like a printed checklist with pictures.">
+<style>
+/* VOICE calm field manual: short imperative steps, no jargon
+   IDEA a printed step-by-step checklist card you follow with the app open
+   PICTURE each step's real screenshot with numbered red markers, then a green "pass looks like" frame
+   COLOUR white ground, ink, one red for markers, one green for pass; night is the same on dark slate
+   TYPE system sans (add a CJK font such as Noto Sans TC when needed); LAYOUT one 820px column, item nav, a card per item */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14171c);--ink:light-dark(#14171c,#e9ebee);--mute:light-dark(#5b6270,#a3a9b4);--line:light-dark(#e3e5e9,#2b3038);--card:light-dark(#f6f7f9,#1b1f26);--red:#d62828;--green:light-dark(#1a7f37,#46c06a);--amber:#b77900}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,"Noto Sans","Noto Sans TC",sans-serif;overflow-x:clip}
+main{max-width:820px;margin:auto;padding:28px 16px 64px}
+h1{font-size:34px;line-height:1.15;margin:.2em 0 .3em;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:0 0 .4em}
+.meta{color:var(--mute);font-size:14px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.lead{font-size:18px;margin:14px 0 10px}
+.lead-list{font-size:18px;margin:-4px 0 12px;padding-left:24px}.lead-list li{margin:.25em 0}
+.note{font-size:14px;color:var(--mute);margin:0 0 6px}
+.recheck{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:var(--amber);border-radius:4px;padding:0 6px;vertical-align:3px;margin-left:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+nav a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+nav a.done{border-color:var(--green);color:var(--green)}
+section{margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.why{color:var(--mute);margin:-2px 0 12px}
+ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+ol.steps>li{counter-increment:s;position:relative;padding-left:40px;margin:0 0 18px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:700;font-size:15px;display:grid;place-items:center}
+figure{margin:10px 0 0;position:relative}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+figure img.small{width:auto;max-width:100%}
+figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+.tag-mock{display:inline-block;font-size:12px;color:var(--amber);border:1px solid var(--amber);border-radius:4px;padding:0 6px;margin-top:4px}
+.m{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font-size:12px;font-weight:700;vertical-align:1px;margin:0 2px}
+.pass{border:2px solid var(--green);border-radius:10px;padding:12px 14px;margin-top:6px}
+.pass b{color:var(--green)}
+b.k{background:light-dark(#fff,#0f1216);border:1px solid var(--line);border-radius:5px;padding:0 5px;font-weight:600;white-space:nowrap}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:600;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--green)}
+.report{border-left:4px solid var(--ink);padding:4px 0 4px 14px}
+.copy{margin-top:8px;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 14px;min-height:44px;cursor:pointer}
+.copy:focus-visible,nav a:focus-visible,summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;overflow-x:auto;font-size:14px;white-space:pre-wrap}
+code{overflow-wrap:anywhere}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+details ul{padding-left:20px;margin:.6em 0}details li{margin:.3em 0}
+a{color:inherit}
+@media(min-width:1100px){nav{position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:1}}
+@media(prefers-reduced-motion:no-preference){nav a{transition:border-color .2s,color .2s}}
+</style>
+</head>
+<body>
+<main>
+<div class="meta"><span>{{Repo}} · {{M}} · <a href="{{PR URL}}">PR #{{n}}</a></span><span>about {{N}} minutes</span><span>version <code>{{branch}}</code> @ <code>{{short sha}}</code></span></div>
+<h1>{{What the owner can do now, as one sentence}}</h1>
+<p class="lead">What this version improves:</p>
+<ul class="lead-list">
+  <li>{{One user-visible change per line, 2–4 lines}}</li>
+</ul>
+<p class="note">{{Where the screenshots come from, e.g. The screenshots were taken by running the app on Linux with synthetic data. On Windows the fonts and window frames differ; buttons and menus are in the same places.}} Red numbers <span class="m">1</span> mark where to click; green frames show what you should see when it passes.</p>
+
+<nav aria-label="Acceptance items">
+  <a href="#prep">Before you start</a>
+  <a href="#item-1" data-i="1">① {{Short item name}}</a>
+  <!-- one link per item: <a href="#item-N" data-i="N">… -->
+  <a href="#report">Report</a>
+</nav>
+
+<section id="prep">
+  <h2>Before you start</h2>
+  <div class="card">
+    <ol class="steps">
+      <!-- Packaged app: keep this prompt. Otherwise replace the whole <li> with a preview link or a command. Escape &, < and > in commands. -->
+      <li>Paste the whole block below to an AI agent on your computer. It builds this version and tells you where the file is:
+<pre><code>Build the acceptance version of {{Repo}} on this computer. Follow only the steps below; do not change any code, commit or push.
+
+1. Get the source: repo {{https://github.com/owner/repo}}, branch {{branch}}, commit {{full sha}}.
+   Clone it if it is not here yet, otherwise git fetch; then git checkout {{full sha}} and confirm with git rev-parse HEAD.
+   If the folder has uncommitted changes, stop and tell me first.
+2. Install ({{Python 3.12, in a new virtual environment}}): {{install command}}
+3. Test: {{test command}}. If anything fails, stop and report it; do not package.
+4. Package (first make sure the old version is closed; if it is still open, ask me to close it): {{package command with every argument}}
+5. The output file should be at: {{output path}}
+
+When done, report: the commit actually built, the test result (passed and failed counts), and the full path and size of the output file; on failure, the failing command and its full error message.</code></pre></li>
+      <li>{{How to start it; say to use copies of real data when the app writes to it}}</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ITEM: repeat per checklist item; ids item-1, item-2, …; checkbox data-i 1, 2, …; circled numbers ① ② ③ ④. On a recheck, add <span class="recheck">Recheck</span> after the h2 text of each item to recheck. -->
+<section id="item-1">
+  <h2>① {{Item name}}</h2>
+  <p class="why">Why you need to look: {{Why a test cannot judge this, in one sentence}}</p>
+  <div class="card">
+    <ol class="steps">
+      <li>{{Step, with each control as <b class="k">Name</b> and its marker <span class="m">1</span>}}
+        <figure><img src="item1-1-{{slug}}.png" alt="{{What the screenshot shows and which control carries which number}}" loading="lazy"></figure></li>
+      <li>{{A step that needs no picture}}</li>
+    </ol>
+    <div class="pass"><b>Passes when: </b>{{What the owner should see}}
+      <figure><img src="item1-pass.png" alt="{{The expected result, framed in green}}" loading="lazy"></figure></div>
+    <label class="check"><input type="checkbox" data-i="1">This item passes</label>
+  </div>
+</section>
+<!-- /ITEM -->
+
+<section id="report">
+  <h2>Report</h2>
+  <div class="report">
+    <p><b>All passed: </b>merge <a href="{{PR URL}}">PR #{{n}}</a>; that completes acceptance.</p>
+    <p><b>An item failed: </b>comment on PR #{{n}} with the item number and a screenshot. I will fix it in a new PR with a test, then ask you to recheck only the failed item.</p>
+    <pre id="tpl">{{A realistic sample comment, e.g. ② failed: at step 3 … (screenshot attached)}}</pre>
+    <button class="copy" type="button" id="copy">Copy sample comment</button>
+    <!-- Optional: <p><b>Also worth a look: </b>an observation found while capturing that the owner should check.</p> -->
+  </div>
+</section>
+
+<section>
+  <h2>More details</h2>
+  <p class="why">Not needed for acceptance; expand if you are curious.</p>
+  <details><summary>Decisions the agent made ({{count}})</summary><ul>
+    <li>{{One agent decision per line, from PLAN's Agent decisions (AGENTS.md §4.8)}}</li>
+  </ul></details>
+  <details><summary>Known limitations</summary><ul>
+    <li>{{Limitation, including what was not verified}}</li>
+  </ul></details>
+  <details><summary>Tests and review</summary><ul>
+    <li>{{Tests: command result and version}}</li>
+    <li>{{Independent review: who, verdict}}</li>
+    <li>{{Feature PRs: links}}</li>
+  </ul></details>
+</section>
+</main>
+<script>
+{
+  const KEY='guide-{{Repo}}-{{M}}';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){saved={}}
+  const sync=()=>{
+    document.querySelectorAll('nav a[data-i]').forEach(a=>a.classList.toggle('done',!!saved[a.dataset.i]));
+  };
+  document.querySelectorAll('.check input').forEach(box=>{
+    box.checked=!!saved[box.dataset.i];
+    box.addEventListener('change',()=>{
+      saved[box.dataset.i]=box.checked;
+      try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      sync();
+    });
+  });
+  sync();
+  const btn=document.getElementById('copy');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(document.getElementById('tpl').textContent);btn.textContent='Copied'}
+    catch(e){btn.textContent='Select the text above by hand'}
+  });
+}
+</script>
+</body>
+</html>
